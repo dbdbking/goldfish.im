@@ -18,6 +18,15 @@
   <link rel="apple-touch-icon" href="/assets/app-icon.png">
   <link rel="stylesheet" href="/style.css">
   <script src="/script.js" defer></script>
+  <style>
+    .timing-reference .timing-table{max-width:100%;overflow-x:auto;margin:1rem 0 1.35rem}
+    .timing-reference .timing-table:focus-visible{outline-offset:-2px}
+    .timing-reference table{width:100%;border-collapse:collapse;text-align:left;font-size:.875rem;font-variant-numeric:tabular-nums}
+    .timing-reference th,.timing-reference td{border-bottom:1px solid #383836;padding:.55rem .7rem;vertical-align:top;white-space:nowrap}
+    .timing-reference th{color:var(--text);font-weight:600}
+    .timing-reference th:first-child{white-space:normal;min-width:8.5rem;max-width:14rem}
+    .timing-reference .faq-answer{min-width:0}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -98,6 +107,72 @@
       <h2 id="contact">Still need a hand?</h2>
       <p>Email <a href="mailto:hello@goldfish.im?subject=Goldfish%20Music%20Box%20support">hello@goldfish.im</a> for help, feedback or a privacy question.</p>
       <p>For a problem with the app, include your iPhone model, iOS version, app version if known, and what you were doing when it happened. A short description is enough to begin. Please don’t send sensitive footage or personal information you don’t need to share.</p>
+    </section>
+    <section class="legal-section timing-reference" aria-labelledby="musical-timing">
+      <h2 id="musical-timing">Musical timing and scales</h2>
+      <p>Some presets respond quickly; others leave space. This reference describes <strong>version 3.2</strong>. Earlier versions can differ.</p>
+      <p><strong>Drifting Clouds</strong> uses Warm Pad, Ambient and the Texture role. In No Loop, the next phrase can start after <strong>4.29 seconds</strong>. With Loop at <strong>120 BPM</strong>, the minimum is <strong>3.00 seconds</strong>. The pad can ring through the gap. If the camera doesn’t see enough movement, the next phrase waits longer.</p>
+      <div class="faq-list">
+        <details>
+          <summary>How Goldfish counts the gap</summary>
+          <div class="faq-answer"><p><strong>No Loop</strong> uses a fixed <strong>84 BPM</strong> (1.4 beats per second). <strong>Loop</strong> follows your chosen tempo (40–160 BPM in Manual) or Auto BPM. A loop spans four beats, with one time step per column. Ordinary captured hits have two passes; kept Finger Play repeats until removed.</p><p>In Acoustic and Ambient, the next phrase waits for both a beat count and a minimum time in seconds. Multiply the beats by 60 and divide by BPM, then use the longer of that result and the seconds minimum. The wait starts when the previous phrase starts. It doesn’t force silence or produce the next note on its own.</p><p>Direct and Finger Play don’t use the arranged movement cooldown. Pitched Chromatic playing also bypasses it. Soft Percussion, Electronic Percussion and My Samples A and B never use a phrase cooldown; Acoustic and Ambient change their dynamics, not the timing of admitted hits.</p></div>
+        </details>
+        <details>
+          <summary>Acoustic: minimum gap by instrument and role</summary>
+          <div class="faq-answer"><p>Each cell shows <strong>beats / minimum seconds / effective seconds at 84 BPM</strong>. On a narrow screen, swipe across the table to see all roles.</p><div class="timing-table" role="region" aria-label="Acoustic cooldowns" tabindex="0"><table><thead><tr><th scope="col">Instrument</th><th scope="col">Melody</th><th scope="col">Harmony</th><th scope="col">Bass</th><th scope="col">Texture</th></tr></thead><tbody>
+<tr><th scope="row">Piano, Nylon Guitar, Bell, Glass, Warm Pad</th><td>0.5 / 0.12 / 0.36</td><td>2 / 0.70 / 1.43</td><td>2 / 0.65 / 1.43</td><td>4 / 1.20 / 2.86</td></tr>
+<tr><th scope="row">Music Box</th><td>0.5 / 0.12 / 0.36</td><td>1 / 0.30 / 0.71</td><td>2 / 0.65 / 1.43</td><td>2 / 0.65 / 1.43</td></tr>
+<tr><th scope="row">Marimba</th><td>0.5 / 0.12 / 0.36</td><td>1 / 0.25 / 0.71</td><td>2 / 0.65 / 1.43</td><td>2 / 0.60 / 1.43</td></tr>
+<tr><th scope="row">Flute</th><td>0.5 / 0.12 / 0.36</td><td>1 / 1.48 / 1.48</td><td>2 / 0.65 / 1.43</td><td>2 / 2.65 / 2.65</td></tr>
+<tr><th scope="row">Clarinet</th><td>0.5 / 0.12 / 0.36</td><td>1 / 1.62 / 1.62</td><td>2 / 0.65 / 1.43</td><td>2 / 2.60 / 2.60</td></tr>
+<tr><th scope="row">Violin</th><td>0.5 / 0.28 / 0.36</td><td>1 / 0.55 / 0.71</td><td>1 / 0.55 / 0.71</td><td>2 / 1.00 / 1.43</td></tr>
+<tr><th scope="row">Cello</th><td>1 / 0.55 / 0.71</td><td>2 / 0.95 / 1.43</td><td>2 / 0.95 / 1.43</td><td>4 / 2.40 / 2.86</td></tr>
+<tr><th scope="row">Analog Synth</th><td>0.5 / 0.12 / 0.36</td><td>2 / 0.35 / 1.43</td><td>1 / 0.18 / 0.71</td><td>4 / 1.00 / 2.86</td></tr>
+</tbody></table></div></div>
+        </details>
+        <details>
+          <summary>Ambient: minimum gap by instrument and role</summary>
+          <div class="faq-answer"><p>Each cell shows <strong>beats / minimum seconds / effective seconds at 84 BPM</strong>. On a narrow screen, swipe across the table to see all roles.</p><div class="timing-table" role="region" aria-label="Ambient cooldowns" tabindex="0"><table><thead><tr><th scope="col">Instrument</th><th scope="col">Melody</th><th scope="col">Harmony</th><th scope="col">Bass</th><th scope="col">Texture</th></tr></thead><tbody>
+<tr><th scope="row">Piano, Nylon Guitar, Bell, Glass, Warm Pad</th><td>1 / 0.35 / 0.71</td><td>4 / 1.20 / 2.86</td><td>4 / 1.00 / 2.86</td><td>6 / 1.80 / 4.29</td></tr>
+<tr><th scope="row">Music Box</th><td>1 / 0.35 / 0.71</td><td>2 / 0.80 / 1.43</td><td>4 / 1.00 / 2.86</td><td>4 / 1.40 / 2.86</td></tr>
+<tr><th scope="row">Marimba</th><td>1 / 0.35 / 0.71</td><td>2 / 0.70 / 1.43</td><td>4 / 1.00 / 2.86</td><td>4 / 1.30 / 2.86</td></tr>
+<tr><th scope="row">Flute</th><td>1 / 0.35 / 0.71</td><td>2 / 2.65 / 2.65</td><td>4 / 1.00 / 2.86</td><td>4 / 2.65 / 2.86</td></tr>
+<tr><th scope="row">Clarinet</th><td>1 / 0.35 / 0.71</td><td>2 / 2.60 / 2.60</td><td>4 / 1.00 / 2.86</td><td>4 / 2.60 / 2.86</td></tr>
+<tr><th scope="row">Violin</th><td>1.5 / 0.65 / 1.07</td><td>3 / 1.40 / 2.14</td><td>3 / 1.40 / 2.14</td><td>4 / 1.80 / 2.86</td></tr>
+<tr><th scope="row">Cello</th><td>2 / 1.10 / 1.43</td><td>4 / 1.80 / 2.86</td><td>4 / 1.80 / 2.86</td><td>6 / 2.80 / 4.29</td></tr>
+<tr><th scope="row">Analog Synth</th><td>1 / 0.40 / 0.71</td><td>4 / 1.20 / 2.86</td><td>2 / 0.80 / 1.43</td><td>6 / 1.80 / 4.29</td></tr>
+</tbody></table></div><p><strong>Automatic roles:</strong> Piano, Nylon Guitar and Marimba use Harmony; Cello and Analog Synth use Bass; Warm Pad, Bell and Glass use Texture. Other pitched instruments use Melody. Presets can choose a different role.</p><p>In Harmony and Texture, Flute and Clarinet leave time for the breath to reach its fade. The short and sustained minimums are 1.48 and 2.65 seconds for Flute, and 1.62 and 2.60 seconds for Clarinet. Ambient Harmony and either style’s Texture use the sustained minimum.</p></div>
+        </details>
+        <details>
+          <summary>Direct and the camera’s retrigger filter</summary>
+          <div class="faq-answer"><p>Direct has no phrase cooldown. With Camera and No Loop, there is a short filter against camera jitter. Values below are in seconds. Pond uses its own fish-crossing filter.</p><div class="timing-table" role="region" aria-label="Camera retrigger times" tabindex="0"><table><thead><tr><th scope="col">Instrument</th><th scope="col">Different note (s)</th><th scope="col">Same note twice in a row (s)</th></tr></thead><tbody>
+<tr><th scope="row">Cello, Warm Pad</th><td>0.48</td><td>0.90</td></tr>
+<tr><th scope="row">Bell, Glass</th><td>0.28</td><td>0.90</td></tr>
+<tr><th scope="row">Violin</th><td>0.22</td><td>0.80</td></tr>
+<tr><th scope="row">Piano, Nylon Guitar, Music Box, Marimba, Flute, Clarinet</th><td>0.16</td><td>0.90</td></tr>
+<tr><th scope="row">Analog Synth</th><td>0.16</td><td>0.16</td></tr>
+<tr><th scope="row">Soft Percussion, Electronic Percussion, My Samples A/B</th><td>0.12</td><td>0.12</td></tr>
+</tbody></table></div><p>The 0.12-second camera filter for percussion and samples also applies in Acoustic and Ambient with No Loop. Camera Movement Pace separately controls how motion is compared: Responsive 0.10 seconds, Balanced 0.40 seconds and Slow 1.60 seconds. Immediate detection can compare adjacent frames. These settings do not add time to the phrase cooldown.</p></div>
+        </details>
+        <details>
+          <summary>Scales, chords and notes within a phrase</summary>
+          <div class="faq-answer"><div class="timing-table" role="region" aria-label="Notes per octave" tabindex="0"><table><thead><tr><th scope="col">Scale label</th><th scope="col">Notes per octave</th></tr></thead><tbody>
+<tr><th scope="row">Pentatonic (C major)</th><td>C, D, E, G, A</td></tr>
+<tr><th scope="row">Major (C)</th><td>C, D, E, F, G, A, B</td></tr>
+<tr><th scope="row">Minor (C natural)</th><td>C, D, E♭, F, G, A♭, B♭</td></tr>
+<tr><th scope="row">Chromatic</th><td>C, C♯, D, D♯, E, F, F♯, G, G♯, A, A♯, B</td></tr>
+</tbody></table></div><p>In Acoustic and Ambient, harmony changes every eight playing beats: about 5.71 seconds at 84 BPM or 4 seconds at 120 BPM. Major and Pentatonic use C → Am → F → G; Minor uses Cm → A♭ → E♭ → B♭. The harmony clock does not create notes by itself. The arranger allows up to three notes per part in a beat, and up to 12 across four parts.</p><p>A single phrase can contain several notes, played much closer together than two separate phrases. These attack spacings are in milliseconds.</p><div class="timing-table" role="region" aria-label="Spacing inside a phrase" tabindex="0"><table><thead><tr><th scope="col">Instrument</th><th scope="col">Acoustic Harmony</th><th scope="col">Ambient Harmony</th><th scope="col">Texture, either style</th></tr></thead><tbody>
+<tr><th scope="row">Piano</th><td>18</td><td>70</td><td>120</td></tr>
+<tr><th scope="row">Nylon Guitar</th><td>55</td><td>100</td><td>150</td></tr>
+<tr><th scope="row">Music Box</th><td>90</td><td>160</td><td>180</td></tr>
+<tr><th scope="row">Marimba</th><td>110</td><td>Single note</td><td>Single note</td></tr>
+<tr><th scope="row">Bell, Glass</th><td>120</td><td>160</td><td>180</td></tr>
+<tr><th scope="row">Warm Pad</th><td>60</td><td>150</td><td>180</td></tr>
+<tr><th scope="row">Analog Synth</th><td>12</td><td>35</td><td>80</td></tr>
+<tr><th scope="row">Cello, Violin, Flute, Clarinet</th><td>Single note</td><td>Single note</td><td>Single note</td></tr>
+</tbody></table></div></div>
+        </details>
+      </div>
     </section>
     <a class="back-home" href="/">Back to Goldfish</a>
   </main>
